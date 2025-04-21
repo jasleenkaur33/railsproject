@@ -57,6 +57,8 @@ Rails.application.configure do
 
   # Raises error for missing translations.
   # config.i18n.raise_on_missing_translations = true
+  ENV["WEATHERBIT_API_KEY"] = "your_api_key_here"
+
 
   # Annotate rendered view with file names.
   config.action_view.annotate_rendered_view_with_filenames = true

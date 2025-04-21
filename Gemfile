@@ -21,6 +21,8 @@ gem 'jquery-rails'
 gem 'cssbundling-rails'
 gem 'json', '~> 2.10', '>= 2.10.2'
 
+
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
 
@@ -31,6 +33,11 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
+gem 'kaminari'
+gem 'httparty'
+# Gemfile
+gem 'dotenv-rails', groups: [:development, :test]
+gem 'kaminari-tailwind'
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
@@ -58,6 +65,8 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+   gem 'faker'
+  
 end
 
 group :test do
