@@ -1,0 +1,12 @@
+<h2><%= @city.name %> - Weather Reports</h2>
+
+<ul class="list-group mb-4">
+  <% @city.weather_reports.each do |report| %>
+    <li class="list-group-item">
+      <strong><%= report.recorded_at.strftime("%Y-%m-%d") %>:</strong>
+      <%= report.description %> | Temp: <%= report.temperature %>°C | Humidity: <%= report.humidity %>%
+    </li>
+  <% end %>
+</ul>
+
+<%= link_to "Back to Cities", cities_path, class: "btn btn-secondary" %>

@@ -1,0 +1,2 @@
+class WeatherReportsController < ApplicationController
+end

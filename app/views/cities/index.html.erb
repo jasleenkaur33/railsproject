@@ -1,0 +1,67 @@
+<%= form_with(url: cities_path, method: :get, local: true, class: "max-w-5xl mx-auto bg-white p-6 rounded-lg shadow mb-8") do %>
+  <div class="grid md:grid-cols-3 gap-4">
+    <!-- City Name with Suggestions -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">City Name</label>
+      <%= text_field_tag :city_name, params[:city_name], list: "city_suggestions", class: "w-full border-gray-300 rounded-lg p-2" %>
+      <datalist id="city_suggestions">
+        <% City.select(:name).distinct.order(:name).each do |city| %>
+          <option value="<%= city.name %>">
+        <% end %>
+      </datalist>
+    </div>
+
+    <!-- Pin Code with Suggestions -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Pin Code</label>
+      <%= text_field_tag :pin_code, params[:pin_code], list: "pin_suggestions", class: "w-full border-gray-300 rounded-lg p-2" %>
+      <datalist id="pin_suggestions">
+        <% City.select(:pin_code).distinct.order(:pin_code).each do |city| %>
+          <option value="<%= city.pin_code %>">
+        <% end %>
+      </datalist>
+    </div>
+
+    <!-- Weather Condition as a Dropdown -->
+    <div>
+      <label class="block text-sm font-medium text-gray-700 mb-1">Weather Condition</label>
+      <%= select_tag :weather_condition, 
+          options_for_select(["", "Sunny", "Rainy", "Cloudy", "Stormy", "Snowy"], params[:weather_condition]), 
+          class: "w-full border-gray-300 rounded-lg p-2" 
+      %>
+    </div>
+
+   
+
+  <div class="mt-4 text-right">
+    <%= submit_tag "Filter", class: "bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg" %>
+  </div>
+<% end %>
+<% if @cities.any? %>
+  <div class="grid gap-6 md:grid-cols-2 max-w-5xl mx-auto">
+    <% @cities.each do |city| %>
+      <div class="bg-white shadow rounded-lg p-4">
+        <h2 class="text-xl font-bold text-gray-800 mb-2">
+          <%= city.name %>, <%= city.country %> 
+          <span class="text-sm text-gray-500">- <%= city.pin_code %></span>
+        </h2>
+
+        <ul>
+          <% city.weather_reports.order(recorded_at: :desc).limit(10).each do |report| %>
+            <li class="mb-1 text-gray-700">
+              🕒 <%= report.recorded_at.strftime('%Y-%m-%d %H:%M') %> - 🌡️ <%= report.temperature %>°C - 
+              <%= icon_for_condition(report.condition) %> <%= report.condition %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Pagination (optional) -->
+  <div class="mt-8 flex justify-center">
+    <%= paginate @cities %>
+  </div>
+<% else %>
+  <p class="text-center text-gray-600 mt-8">No cities found matching your search or filter.</p>
+<% end %>
