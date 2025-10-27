@@ -19,7 +19,7 @@ gem "jbuilder"
 gem 'bootstrap', '~> 5.3', '>= 5.3.3'
 gem 'jquery-rails'
 gem 'cssbundling-rails'
-gem 'json', '~> 2.10', '>= 2.10.2'
+gem 'json', '~> 2.15'
 
 
 
